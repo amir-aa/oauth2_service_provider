@@ -119,9 +119,9 @@ class PasswordGrant(grants.ResourceOwnerPasswordCredentialsGrant):
 
 class AuthorizationCodeGrant(grants.AuthorizationCodeGrant):
     def save_authorization_code(self, code, request):
-        # Here 'code' is a string in Authlib 1.x
+       
         OAuth2AuthorizationCode.create(
-            code=code,  # ✅ Store it directly
+            code=code,  
             client_id=request.client.client_id,
             redirect_uri=request.redirect_uri,
             response_type=request.response_type,

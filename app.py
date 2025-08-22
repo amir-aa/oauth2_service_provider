@@ -6,7 +6,7 @@ from authlib.integrations.flask_oauth2 import AuthorizationServer, ResourceProte
 from authlib.oauth2.rfc6749 import grants
 from authlib.oauth2.rfc6750 import BearerTokenValidator
 import time
-
+from werkzeug.security import gen_salt
 from models import *
 # ================= FLASK APP =================
 app = Flask(__name__)
@@ -22,8 +22,7 @@ def load_user(user_id):
 
 init_db()
 
-# Create default user/client if not exists
-from werkzeug.security import gen_salt
+
 
 if not User.select().exists():
     user = User.create(username="admin", password=generate_password_hash("123"))
@@ -67,7 +66,6 @@ def logout():
     logout_user()
     return redirect(url_for('index'))
 
-#from authlib.integrations.flask_oauth2 import OAuth2Request
 
 @app.route("/authorize", methods=["GET", "POST"])
 @login_required
@@ -102,7 +100,6 @@ def me():
     #print(user.__dict__)
     return {"id": user.id, "username": user.username}
 
-# ================= HTML Templates =================
 @app.context_processor
 def inject_templates():
     return {}
