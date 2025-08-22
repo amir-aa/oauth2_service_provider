@@ -2,7 +2,7 @@ from peewee import *
 from flask_login import UserMixin
 import time
 db = SqliteDatabase("database.db")
-
+from werkzeug.security import check_password_hash, generate_password_hash
 from authlib.integrations.flask_oauth2 import AuthorizationServer, ResourceProtector
 from authlib.oauth2.rfc6749 import grants
 from authlib.oauth2.rfc6750 import BearerTokenValidator
