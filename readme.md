@@ -16,7 +16,7 @@ This application is a sample of implementing central Authentication using OAUTH2
         After login, shows consent page (authorize.html).
     On consent approval:
         Provider issues authorization code.
-    Consumer exchanges code at /token (with code_verifier for PKCE).
+   
     Access token is returned.
     APIs like /me require Authorization: Bearer <access_token>.
 
