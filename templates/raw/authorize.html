@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Authorize</title></head>
+<body>
+<h2>Authorize {{ grant.client.client_name }}?</h2>
+<p>Requested scopes: {{ grant.request.scope }}</p>
+<form method="post">
+    <button type="submit" name="confirm" value="yes">Authorize</button>
+    <button type="submit" name="confirm" value="no">Deny</button>
+</form>
+</body>
+</html>
